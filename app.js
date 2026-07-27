@@ -103,11 +103,11 @@ let DEFAULT_NOTES_CONTENT = {
 };
 
 let DEFAULT_ABOUT_ME = {
-  name: "Vasim",
-  position: "Photographer",
-  email: "hello@vasim.design",
-  bio1: "I'm Vasim, a Creative Director and Brand Designer based in Brooklyn.",
-  bio2: "For the past 8 years, I've been crafting visual identities and brand systems for companies across fashion, tech, and culture. Currently leading creative at Wolff Olins, previously at Pentagram and IDEO."
+  name: "Vasim Khan",
+  position: "Software Developer",
+  email: "vasimkhanshaffi@gmail.com",
+  bio1: "Hi i'm Vasim, a Full Stack Developer who loves building scalable web applications with Spring Boot and React. I focus on designing clean RESTful APIs, implementing secure authentication, and managing efficient database systems with JPA and Hibernate.",
+  bio2: "During my internship at Infograss Technologies, I built a full-stack Online Course Management System from the ground up — covering everything from database design in MySQL to responsive React interfaces. I'm also exploring how Generative AI tools can boost developer productivity, and I bring leadership experience from organizing technical events on campus."
 };
 
 // DEV MODE FLAG: Set to false to hide System Settings dock icon & card Edit buttons in production
@@ -122,7 +122,6 @@ let customAvatar = null;
 
 function initPersistence() {
   try {
-    localStorage.removeItem('vasim_custom_bg');
     const savedBg = localStorage.getItem('vasim_custom_bg');
     if (savedBg) {
       customBackground = savedBg;
@@ -132,8 +131,6 @@ function initPersistence() {
 
     const dockAvatarImg = document.querySelector('.dock-item-avatar img');
     if (dockAvatarImg) dockAvatarImg.src = 'assets/dock_avatar.png';
-
-    localStorage.removeItem('vasim_custom_avatar');
 
     const savedAvatar = localStorage.getItem('vasim_custom_avatar');
     if (savedAvatar) {
