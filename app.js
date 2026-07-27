@@ -132,6 +132,8 @@ function initPersistence() {
     const dockAvatarImg = document.querySelector('.dock-item-avatar img');
     if (dockAvatarImg) dockAvatarImg.src = 'assets/dock_avatar.png';
 
+    localStorage.removeItem('vasim_custom_avatar');
+
     const savedAvatar = localStorage.getItem('vasim_custom_avatar');
     if (savedAvatar) {
       customAvatar = savedAvatar;
@@ -596,7 +598,7 @@ function initDockActions() {
       return;
     }
 
-    const avatarSrc = customAvatar || "assets/dock_avatar.png";
+    const avatarSrc = customAvatar || ("assets/about_avatar.jpg?v=" + Date.now());
 
     const html = `
       <div class="mac-titlebar" style="background: transparent; border-bottom: none; padding: 18px 20px 0px;">

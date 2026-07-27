@@ -51,7 +51,7 @@ body {
   justify-content: center;
   align-items: center;
   overflow: hidden;
-  background-color: #121212;
+  background-color: #ffffff;
   /* Dark fallback */
   background-image: url('assets/background.jpg');
   background-size: cover;
@@ -65,7 +65,7 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 1;
-  opacity: 0.15;
+  opacity: 0;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
@@ -155,7 +155,7 @@ body {
   border-radius: var(--card-radius);
   overflow: hidden;
   box-shadow: none;
-  border: 1px solid rgba(255, 255, 255, 0.35);
+  border: 0.5px solid rgba(255, 255, 255, 0.15);
   background: rgba(0, 0, 0, 0.25);
   display: inline-flex;
   align-items: center;
@@ -179,7 +179,7 @@ body {
 
 .project-node.selected .card-wrapper,
 .project-node:hover .card-wrapper {
-  border-color: rgba(255, 255, 255, 0.7);
+  border-color: rgba(255, 255, 255, 0.45);
 }
 
 /* Node Title Below Card */
@@ -213,7 +213,7 @@ body {
 
 .dock-container {
   position: absolute;
-  bottom: 32px;
+  bottom: 24px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 100;
@@ -229,7 +229,7 @@ body {
   -webkit-backdrop-filter: blur(28px) saturate(190%);
   border-radius: var(--dock-radius);
   box-shadow: var(--shadow-dock);
-  border: 1px solid var(--dock-border);
+  border: none;
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
@@ -247,7 +247,7 @@ body {
   align-items: center;
   cursor: pointer;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: none;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
   overflow: hidden;
@@ -288,7 +288,7 @@ body {
 .dock-item-notes {
   padding: 0;
   background: transparent !important;
-  border-color: rgba(255, 255, 255, 0.2);
+  border: none;
 }
 
 .dock-item-notes img {
@@ -298,7 +298,7 @@ body {
 .dock-item-instagram {
   padding: 0;
   background: transparent !important;
-  border-color: rgba(255, 255, 255, 0.2);
+  border: none;
 }
 
 .dock-item-instagram img {
@@ -309,7 +309,7 @@ body {
 .dock-item-github {
   padding: 0;
   background: transparent !important;
-  border-color: rgba(255, 255, 255, 0.2);
+  border: none;
 }
 
 .dock-item-github img {
@@ -320,7 +320,7 @@ body {
 .dock-item-linkedin {
   padding: 0;
   background: transparent !important;
-  border-color: rgba(255, 255, 255, 0.2);
+  border: none;
 }
 
 .dock-item-linkedin img {
@@ -331,7 +331,7 @@ body {
 .dock-item-settings {
   background: linear-gradient(135deg, #a2a2a7, #636366) !important;
   color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.35);
+  border: none;
 }
 
 /* Dock Hover Magnification Effect */
@@ -584,8 +584,8 @@ body {
   gap: 5px;
   padding: 4px 12px;
   border-radius: 6px;
-  border: 1px solid rgba(0,0,0,0.15);
-  background: rgba(255,255,255,0.7);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.7);
   backdrop-filter: blur(6px);
   font-size: 12px;
   font-weight: 500;
@@ -593,11 +593,24 @@ body {
   cursor: pointer;
   transition: background 0.15s, transform 0.1s;
 }
-.modal-edit-btn:hover { background: rgba(255,255,255,0.95); transform: scale(1.03); }
 
-.modal-edit-field { margin-bottom: 12px; }
-.modal-edit-row { display: flex; gap: 12px; }
-.modal-edit-row .modal-edit-field { flex: 1; }
+.modal-edit-btn:hover {
+  background: rgba(255, 255, 255, 0.95);
+  transform: scale(1.03);
+}
+
+.modal-edit-field {
+  margin-bottom: 12px;
+}
+
+.modal-edit-row {
+  display: flex;
+  gap: 12px;
+}
+
+.modal-edit-row .modal-edit-field {
+  flex: 1;
+}
 
 .modal-edit-label {
   display: block;
@@ -623,8 +636,12 @@ body {
   outline: none;
   transition: border-color 0.15s;
 }
+
 .modal-edit-input:focus,
-.modal-edit-textarea:focus { border-color: #007aff; background: #fff; }
+.modal-edit-textarea:focus {
+  border-color: #007aff;
+  background: #fff;
+}
 
 .modal-edit-textarea {
   min-height: 80px;
@@ -643,7 +660,11 @@ body {
   cursor: pointer;
   transition: background 0.15s, transform 0.1s;
 }
-.modal-save-btn:hover { background: #0062cc; transform: scale(1.02); }
+
+.modal-save-btn:hover {
+  background: #0062cc;
+  transform: scale(1.02);
+}
 
 .modal-cancel-btn {
   padding: 8px 16px;
@@ -656,7 +677,10 @@ body {
   cursor: pointer;
   transition: background 0.15s;
 }
-.modal-cancel-btn:hover { background: #e5e5ea; }
+
+.modal-cancel-btn:hover {
+  background: #e5e5ea;
+}
 
 .modal-delete-btn,
 .settings-btn-danger {
@@ -673,6 +697,7 @@ body {
   cursor: pointer;
   transition: background 0.15s, transform 0.1s;
 }
+
 .modal-delete-btn:hover,
 .settings-btn-danger:hover {
   background: #d70015;
@@ -900,7 +925,7 @@ body {
   }
 
   .dock-container {
-    bottom: 16px;
+    bottom: 14px;
     width: 90%;
     max-width: 360px;
   }
@@ -1112,6 +1137,7 @@ body {
   transition: background 0.15s, transform 0.1s;
   white-space: nowrap;
 }
+
 .settings-add-btn:hover {
   background: #28a745;
   transform: scale(1.03);
