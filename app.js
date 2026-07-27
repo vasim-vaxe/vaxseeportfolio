@@ -1,8 +1,8 @@
 let PROJECTS_DATA = {
   'champ-silencieux': {
-    title: 'Champ Silencieux',
+    title: 'Projects',
     tag: 'Fashion Editorial / Art Direction',
-    cover: 'assets/thumb_champ_silencieux.png',
+    cover: 'assets/thumb_projects.jpg',
     description: 'Paintings series capturing the timeless essence of the Sonoran Desert through its shifting landscapes. This project explores the subtle relationship between light, iconic geological formations, and the plant life that defines this unique ecosystem. Through a soft and contemplative palette, the series invites reflection on the silent beauty and resilience of these arid lands.',
     client: 'Sonoran National Park',
     year: '2025',
@@ -40,9 +40,9 @@ let PROJECTS_DATA = {
     credits: 'Eckhart & Co'
   },
   'revolte-douce': {
-    title: 'Révolte douce',
+    title: 'Volunteer',
     tag: 'Contemporary Streetwear & Campaign',
-    cover: 'assets/thumb_revolte_douce.png',
+    cover: 'assets/thumb_volunteer.jpg',
     description: 'Soft rebellion captured through urban brutalist architecture and casual streetwear styling. Highlighting relaxed fits, denim contrasts, and youthful creative energy.',
     client: 'Aether Streetwear',
     year: '2025',
