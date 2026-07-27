@@ -122,6 +122,7 @@ let customAvatar = null;
 
 function initPersistence() {
   try {
+    localStorage.removeItem('vasim_custom_bg');
     const savedBg = localStorage.getItem('vasim_custom_bg');
     if (savedBg) {
       customBackground = savedBg;
