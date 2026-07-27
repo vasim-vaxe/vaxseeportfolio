@@ -41,23 +41,22 @@ let PROJECTS_DATA = {
   },
   'revolte-douce': {
     title: 'Volunteer',
-    tag: 'Contemporary Streetwear & Campaign',
+    tag: 'Community & Leadership',
     cover: 'assets/thumb_volunteer.jpg',
-    description: 'Soft rebellion captured through urban brutalist architecture and casual streetwear styling. Highlighting relaxed fits, denim contrasts, and youthful creative energy.',
-    client: 'Aether Streetwear',
-    year: '2025',
-    type: 'Campaign / Lookbook',
-    credits: 'Zephyr Studio'
+    description: "Beyond development, I'm passionate about building tech communities. As President of my college's Computer Science Club, I led technical initiatives and organized coding events to help fellow students grow their skills. I also served as Student Coordinator for a National Level Technical Symposium, managing logistics for over 500 participants — an experience that sharpened my organizational and leadership abilities alongside my technical skills.",
+    images: [
+      'assets/WhatsApp Image 2026-07-27 at 22.40.59 (1).jpeg'
+    ]
   },
   'elan-brut': {
     title: 'Creative',
-    tag: 'Architectural Fashion / Lookbook',
+    tag: 'Artist',
     cover: 'assets/thumb_creative.jpg',
-    description: 'Sculptural white silhouettes framed against modern metallic city towers. Élan Brut contrasts crisp structural tailoring with flowing urban curves.',
-    client: 'Brutalist Arch Society',
-    year: '2024',
-    type: 'Architectural Lookbook',
-    credits: 'Kahn & Partners'
+    description: 'Creative Mind is a conceptual illustration series exploring emotion, architecture, and surreal symbolism through handcrafted sketches. By combining minimalist composition, expressive linework, and psychological storytelling, each artwork transforms abstract ideas into visual narratives that invite personal interpretation. The project celebrates the beauty of imperfection while pushing the boundaries between art, design, and imagination.',
+    websiteLink: 'https://artbyvaxsee.web.app/',
+    images: [
+      'assets/WhatsApp Image 2026-07-13 at 23.37.49.jpeg'
+    ]
   }
 };
 
@@ -414,18 +413,15 @@ function openProjectModal(data) {
       </button>` : ''}
     </div>
 
-    <div class="mac-body-content">
+    <div class="mac-body-content" style="padding: 0;">
       <!-- VIEW MODE -->
       <div id="modal-view-mode">
-        <h1 class="mac-heading" id="view-title">${data.title}</h1>
-        <p class="mac-description" id="view-desc">${data.description}</p>
-        <div class="mac-meta-grid">
-          <div class="meta-item"><div class="meta-label">Client</div><div class="meta-value" id="view-client">${data.client}</div></div>
-          <div class="meta-item"><div class="meta-label">Year</div><div class="meta-value" id="view-year">${data.year}</div></div>
-          <div class="meta-item"><div class="meta-label">Project type</div><div class="meta-value" id="view-type">${data.type}</div></div>
-          <div class="meta-item"><div class="meta-label">Credits</div><div class="meta-value" id="view-credits">${data.credits}</div></div>
+        <div class="mac-banner-container"></div>
+        <div style="padding: 24px 32px 32px;">
+          <h1 class="mac-heading" id="view-title" style="margin-top:0;">${data.title}</h1>
+          <p class="mac-description" id="view-desc" style="margin-bottom:0;">${data.description}</p>
+          <div id="view-website-link-container" style="margin-top:20px;"></div>
         </div>
-        <div class="mac-banner-container"><img id="view-cover" src="${data.cover}" alt="${data.title}"></div>
       </div>
 
       <!-- EDIT MODE -->
@@ -438,32 +434,36 @@ function openProjectModal(data) {
           <label class="modal-edit-label">Description</label>
           <textarea class="modal-edit-textarea" id="edit-desc">${data.description}</textarea>
         </div>
-        <div class="modal-edit-row">
-          <div class="modal-edit-field">
-            <label class="modal-edit-label">Client</label>
-            <input type="text" class="modal-edit-input" id="edit-client" value="${data.client}">
-          </div>
-          <div class="modal-edit-field">
-            <label class="modal-edit-label">Year</label>
-            <input type="text" class="modal-edit-input" id="edit-year" value="${data.year}">
+        <!-- External Link Field -->
+        <div class="modal-edit-field" style="margin-bottom: 16px;">
+          <label class="modal-edit-label">External Website Link</label>
+          <input type="url" class="modal-edit-input" id="edit-website-link" placeholder="https://example.com" value="${data.websiteLink || ''}">
+        </div>
+
+        <!-- Cover Photo Section -->
+        <div class="modal-edit-field" style="margin-bottom: 16px;">
+          <label class="modal-edit-label">Cover Photo (Thumbnail on canvas)</label>
+          <div style="display: flex; align-items: center; gap: 12px; margin-top: 6px;">
+            <img id="edit-cover-preview" src="${data.cover || 'assets/thumb_projects.jpg'}" style="width: 48px; height: 48px; object-fit: cover; border-radius: 6px; border: 1px solid rgba(0,0,0,0.15);" />
+            <div>
+              <label class="settings-file-btn" for="edit-cover-file" style="cursor:pointer; background:#f4f4f5; border:1px solid #e4e4e7; padding:6px 12px; border-radius:6px; font-size:12px; color:#111; font-weight:500; display:inline-flex; align-items:center; gap:6px;">
+                Choose Cover Photo...
+              </label>
+              <input type="file" id="edit-cover-file" accept="image/*" style="display:none;">
+            </div>
           </div>
         </div>
-        <div class="modal-edit-row">
-          <div class="modal-edit-field">
-            <label class="modal-edit-label">Project Type</label>
-            <input type="text" class="modal-edit-input" id="edit-type" value="${data.type || ''}">
-          </div>
-          <div class="modal-edit-field">
-            <label class="modal-edit-label">Credits</label>
-            <input type="text" class="modal-edit-input" id="edit-credits" value="${data.credits}">
-          </div>
-        </div>
-        <div class="modal-edit-field">
-          <label class="modal-edit-label">Cover Image</label>
-          <div class="settings-file-container" style="margin-top:4px;">
-            <label class="settings-file-btn" for="edit-cover-file">Choose Image...</label>
-            <input type="file" id="edit-cover-file" class="settings-file-input" accept="image/*">
-            <span class="settings-file-name" id="edit-cover-name">Current cover active</span>
+
+        <!-- Gallery Images Section -->
+        <div class="modal-edit-field" style="margin-bottom: 16px;">
+          <label class="modal-edit-label">Gallery Images</label>
+          <div id="modal-edit-gallery-list" style="display:flex; flex-direction:column; gap:8px; margin-top:6px; margin-bottom:8px;"></div>
+          <div>
+            <label class="settings-file-btn" for="edit-add-image-file" style="cursor:pointer; background:#f4f4f5; border:1px solid #e4e4e7; padding:6px 12px; border-radius:6px; font-size:12px; color:#111; font-weight:500; display:inline-flex; align-items:center; gap:6px;">
+              <svg viewBox="0 0 24 24" style="width:14px;height:14px;fill:currentColor;"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              + Add Gallery Images
+            </label>
+            <input type="file" id="edit-add-image-file" accept="image/*" style="display:none;" multiple>
           </div>
         </div>
         <div style="display:flex; gap:10px; margin-top:16px; justify-content:space-between; align-items:center;">
@@ -483,21 +483,92 @@ function openProjectModal(data) {
   const win = createWindow(html);
   win.setAttribute('data-title', data.title);
 
-  const editToggleBtn = win.querySelector('#modal-edit-toggle');
-  const viewMode      = win.querySelector('#modal-view-mode');
-  const editMode      = win.querySelector('#modal-edit-mode');
-  const cancelBtn     = win.querySelector('#modal-cancel-edit');
-  const saveBtn       = win.querySelector('#modal-save-edit');
-  const deleteBtn     = win.querySelector('#modal-delete-edit');
-  const coverInput    = win.querySelector('#edit-cover-file');
-  const coverName     = win.querySelector('#edit-cover-name');
+  const editToggleBtn   = win.querySelector('#modal-edit-toggle');
+  const viewMode        = win.querySelector('#modal-view-mode');
+  const editMode        = win.querySelector('#modal-edit-mode');
+  const cancelBtn       = win.querySelector('#modal-cancel-edit');
+  const saveBtn         = win.querySelector('#modal-save-edit');
+  const deleteBtn       = win.querySelector('#modal-delete-edit');
+  const coverInput      = win.querySelector('#edit-cover-file');
+  const coverPreview    = win.querySelector('#edit-cover-preview');
+  const addImageInput   = win.querySelector('#edit-add-image-file');
+  const galleryEditList = win.querySelector('#modal-edit-gallery-list');
+  const websiteLinkInput = win.querySelector('#edit-website-link');
 
-  let tempCover = data.cover;
+  let tempCover = data.cover || 'assets/thumb_projects.jpg';
+  let currentGallery = Array.isArray(data.images) ? [...data.images] : [];
+  let tempWebsiteLink = data.websiteLink || '';
+
+  function renderEditGallery() {
+    if (!currentGallery.length) {
+      galleryEditList.innerHTML = `<div style="font-size:12px; color:#777; font-style:italic; padding:4px 0;">No gallery images added yet.</div>`;
+      return;
+    }
+    galleryEditList.innerHTML = currentGallery.map((imgSrc, idx) => `
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#f4f4f5; border:1px solid #e4e4e7; padding:6px 10px; border-radius:6px;">
+        <div style="display:flex; align-items:center; gap:10px; overflow:hidden;">
+          <img src="${imgSrc}" style="width:36px; height:36px; object-fit:cover; border-radius:4px; flex-shrink:0;" />
+          <span style="font-size:12px; color:#333; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">Gallery Photo ${idx + 1}</span>
+        </div>
+        <button type="button" class="remove-img-btn" data-idx="${idx}" style="background:rgba(255,71,87,0.15); border:1px solid rgba(255,71,87,0.3); color:#ff4757; border-radius:4px; padding:4px 8px; font-size:11px; cursor:pointer; font-weight:600;">
+          Remove
+        </button>
+      </div>
+    `).join('');
+
+    galleryEditList.querySelectorAll('.remove-img-btn').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        const i = parseInt(e.currentTarget.getAttribute('data-idx'));
+        currentGallery.splice(i, 1);
+        renderEditGallery();
+      });
+    });
+  }
+
+  function renderViewGallery() {
+    const bannerContainer = win.querySelector('.mac-banner-container');
+    const linkContainer = win.querySelector('#view-website-link-container');
+    if (!bannerContainer) return;
+
+    if (linkContainer) {
+      if (tempWebsiteLink && tempWebsiteLink.trim()) {
+        const fullUrl = tempWebsiteLink.startsWith('http') ? tempWebsiteLink : 'https://' + tempWebsiteLink;
+        linkContainer.innerHTML = `
+          <a href="${fullUrl}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; padding:10px 18px; background:#111; color:#fff; font-size:13px; font-weight:600; text-decoration:none; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:transform 0.15s;">
+            <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            Visit Official Website ↗
+          </a>
+        `;
+      } else {
+        linkContainer.innerHTML = '';
+      }
+    }
+
+    let galleryHTML = '';
+
+    if (currentGallery.length) {
+      galleryHTML += `
+        <div class="modal-gallery-container" style="display:flex; flex-direction:column; width:100%;">
+          ${currentGallery.map((src, i) => `
+            <div style="width:100%; max-height:52vh; overflow:hidden; background:#ffffff; display:flex; justify-content:center; align-items:center;">
+              <img src="${src}" alt="Gallery image ${i + 1}" style="width:100%; height:auto; max-height:52vh; display:block; object-fit:contain;" />
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    bannerContainer.innerHTML = galleryHTML;
+  }
+
+  // Initial render for view gallery
+  renderViewGallery();
 
   editToggleBtn.addEventListener('click', () => {
     viewMode.style.display = 'none';
     editMode.style.display = 'block';
     editToggleBtn.style.display = 'none';
+    renderEditGallery();
     playClickSound();
   });
 
@@ -511,11 +582,32 @@ function openProjectModal(data) {
   coverInput?.addEventListener('change', () => {
     const file = coverInput.files[0];
     if (file) {
-      coverName.textContent = file.name;
       const reader = new FileReader();
-      reader.onload = ev => { tempCover = ev.target.result; };
+      reader.onload = ev => {
+        tempCover = ev.target.result;
+        if (coverPreview) coverPreview.src = tempCover;
+      };
       reader.readAsDataURL(file);
     }
+  });
+
+  addImageInput?.addEventListener('change', () => {
+    const files = Array.from(addImageInput.files);
+    if (!files.length) return;
+
+    let loadedCount = 0;
+    files.forEach(file => {
+      const reader = new FileReader();
+      reader.onload = ev => {
+        currentGallery.push(ev.target.result);
+        loadedCount++;
+        if (loadedCount === files.length) {
+          renderEditGallery();
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+    addImageInput.value = '';
   });
 
   saveBtn?.addEventListener('click', () => {
@@ -525,9 +617,21 @@ function openProjectModal(data) {
     const newYear    = win.querySelector('#edit-year').value;
     const newType    = win.querySelector('#edit-type').value;
     const newCredits = win.querySelector('#edit-credits').value;
+    tempWebsiteLink = websiteLinkInput?.value || '';
 
     if (projectId) {
-      customProjects[projectId] = { title: newTitle, tag: PROJECTS_DATA[projectId]?.tag || '', year: newYear, client: newClient, credits: newCredits, type: newType, description: newDesc, cover: tempCover };
+      customProjects[projectId] = {
+        title: newTitle,
+        tag: PROJECTS_DATA[projectId]?.tag || '',
+        year: newYear,
+        client: newClient,
+        credits: newCredits,
+        type: newType,
+        description: newDesc,
+        cover: tempCover,
+        images: [...currentGallery],
+        websiteLink: tempWebsiteLink
+      };
       PROJECTS_DATA[projectId] = { ...PROJECTS_DATA[projectId], ...customProjects[projectId] };
       localStorage.setItem('vasim_custom_projects', JSON.stringify(customProjects));
       const canvasNode = document.querySelector(`.project-node[data-project="${projectId}"]`);
@@ -543,9 +647,10 @@ function openProjectModal(data) {
     win.querySelector('#view-year').textContent = newYear;
     win.querySelector('#view-type').textContent = newType;
     win.querySelector('#view-credits').textContent = newCredits;
-    win.querySelector('#view-cover').src = tempCover;
     win.querySelector('.mac-title').textContent = newTitle;
     win.setAttribute('data-title', newTitle);
+
+    renderViewGallery();
 
     viewMode.style.display = 'block';
     editMode.style.display = 'none';
@@ -1003,39 +1108,31 @@ function initSystemSettings() {
               </div>
             </div>
 
-            <div class="settings-row">
-              <div class="settings-form-group">
-                <label for="project-year">Year</label>
-                <input type="text" id="project-year" class="settings-input">
-              </div>
-              <div class="settings-form-group">
-                <label for="project-client">Client</label>
-                <input type="text" id="project-client" class="settings-input">
-              </div>
-            </div>
-
-            <div class="settings-row">
-              <div class="settings-form-group">
-                <label for="project-credits">Credits</label>
-                <input type="text" id="project-credits" class="settings-input">
-              </div>
-              <div class="settings-form-group">
-                <label for="project-type">Project Type</label>
-                <input type="text" id="project-type" class="settings-input">
-              </div>
-            </div>
-
             <div class="settings-form-group">
               <label for="project-description">Description</label>
               <textarea id="project-description" class="settings-textarea"></textarea>
             </div>
 
-            <div class="settings-form-group">
-              <label>Cover Image</label>
-              <div class="settings-file-container">
-                <label class="settings-file-btn" for="project-image-file">Choose Image...</label>
+            <div class="settings-form-group" style="margin-bottom: 16px;">
+              <label>External Website Link</label>
+              <input type="url" id="project-website-link" class="settings-input" placeholder="https://example.com">
+            </div>
+
+            <div class="settings-form-group" style="margin-bottom: 16px;">
+              <label>Cover Photo (Thumbnail on canvas)</label>
+              <div class="settings-file-container" style="margin-top:4px;">
+                <label class="settings-file-btn" for="project-image-file">Choose Cover Photo...</label>
                 <input type="file" id="project-image-file" class="settings-file-input" accept="image/*">
                 <span class="settings-file-name" id="project-image-name">No file chosen</span>
+              </div>
+            </div>
+
+            <div class="settings-form-group">
+              <label>Gallery Images</label>
+              <div id="settings-gallery-list" style="display:flex; flex-direction:column; gap:8px; margin-top:6px; margin-bottom:8px;"></div>
+              <div class="settings-file-container">
+                <label class="settings-file-btn" for="project-gallery-file">+ Add Gallery Images</label>
+                <input type="file" id="project-gallery-file" class="settings-file-input" accept="image/*" multiple style="display:none;">
               </div>
             </div>
 
@@ -1187,16 +1284,42 @@ function initSystemSettings() {
     const projectSelector = win.querySelector('#project-selector');
     const inputTitle = win.querySelector('#project-title');
     const inputTag = win.querySelector('#project-tag');
-    const inputYear = win.querySelector('#project-year');
-    const inputClient = win.querySelector('#project-client');
-    const inputCredits = win.querySelector('#project-credits');
-    const inputType = win.querySelector('#project-type');
     const inputDesc = win.querySelector('#project-description');
+    const inputLink = win.querySelector('#project-website-link');
     const imageInput = win.querySelector('#project-image-file');
     const imageNameLabel = win.querySelector('#project-image-name');
+    const galleryInput = win.querySelector('#project-gallery-file');
+    const galleryListEl = win.querySelector('#settings-gallery-list');
     const saveProjectBtn = win.querySelector('#save-project-btn');
 
     let projectCoverBase64 = "";
+    let projectGallery = [];
+
+    function renderSettingsGallery() {
+      if (!projectGallery.length) {
+        galleryListEl.innerHTML = `<div style="font-size:12px; color:#777; font-style:italic;">No gallery images.</div>`;
+        return;
+      }
+      galleryListEl.innerHTML = projectGallery.map((imgSrc, idx) => `
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; background:#f4f4f5; border:1px solid #e4e4e7; padding:6px 10px; border-radius:6px;">
+          <div style="display:flex; align-items:center; gap:10px; overflow:hidden;">
+            <img src="${imgSrc}" style="width:36px; height:36px; object-fit:cover; border-radius:4px; flex-shrink:0;" />
+            <span style="font-size:12px; color:#333; text-overflow:ellipsis; overflow:hidden; white-space:nowrap;">Gallery Photo ${idx + 1}</span>
+          </div>
+          <button type="button" class="remove-settings-img-btn" data-idx="${idx}" style="background:rgba(255,71,87,0.15); border:1px solid rgba(255,71,87,0.3); color:#ff4757; border-radius:4px; padding:4px 8px; font-size:11px; cursor:pointer; font-weight:600;">
+            Remove
+          </button>
+        </div>
+      `).join('');
+
+      galleryListEl.querySelectorAll('.remove-settings-img-btn').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          const i = parseInt(e.currentTarget.getAttribute('data-idx'));
+          projectGallery.splice(i, 1);
+          renderSettingsGallery();
+        });
+      });
+    }
 
     function loadSelectedProject() {
       const id = projectSelector.value;
@@ -1204,13 +1327,12 @@ function initSystemSettings() {
       if (data) {
         inputTitle.value = data.title;
         inputTag.value = data.tag;
-        inputYear.value = data.year;
-        inputClient.value = data.client;
-        inputCredits.value = data.credits;
-        inputType.value = data.type || "";
         inputDesc.value = data.description;
-        imageNameLabel.textContent = "Current image active";
+        if (inputLink) inputLink.value = data.websiteLink || '';
+        imageNameLabel.textContent = "Current cover active";
         projectCoverBase64 = data.cover;
+        projectGallery = Array.isArray(data.images) ? [...data.images] : [];
+        renderSettingsGallery();
       }
     }
 
@@ -1237,25 +1359,20 @@ function initSystemSettings() {
     addNewProjectBtn?.addEventListener('click', () => {
       playClickSound();
 
-      // Generate unique ID and default title
       const newId = `project-${Date.now()}`;
       const newTitle = 'New Project';
 
-      // Add to in-memory data
       PROJECTS_DATA[newId] = {
         title: newTitle,
         tag: 'Category',
         cover: 'assets/thumb_champ_silencieux.png',
         description: 'Add a description for this project.',
-        client: 'Client Name',
-        year: new Date().getFullYear().toString(),
-        type: 'Project Type',
-        credits: 'Credits'
+        images: [],
+        websiteLink: ''
       };
       customProjects[newId] = { ...PROJECTS_DATA[newId] };
       localStorage.setItem('vasim_custom_projects', JSON.stringify(customProjects));
 
-      // Add option to dropdown and select it
       const opt = document.createElement('option');
       opt.value = newId;
       opt.textContent = newTitle;
@@ -1263,13 +1380,11 @@ function initSystemSettings() {
       projectSelector.value = newId;
       loadSelectedProject();
 
-      // Create new draggable node on spatial canvas
       const canvas = document.querySelector('.spatial-canvas');
       if (canvas) {
         const node = document.createElement('div');
         node.className = 'project-node';
         node.setAttribute('data-project', newId);
-        // Place it roughly in the center with a small random offset
         const ox = (Math.random() - 0.5) * 200;
         const oy = (Math.random() - 0.5) * 120;
         node.style.setProperty('--drag-dx', `${ox}px`);
@@ -1300,19 +1415,37 @@ function initSystemSettings() {
       }
     });
 
+    galleryInput?.addEventListener('change', () => {
+      const files = Array.from(galleryInput.files);
+      if (!files.length) return;
+
+      let loadedCount = 0;
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = ev => {
+          projectGallery.push(ev.target.result);
+          loadedCount++;
+          if (loadedCount === files.length) {
+            renderSettingsGallery();
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      galleryInput.value = '';
+    });
+
     saveProjectBtn.addEventListener('click', () => {
       const id = projectSelector.value;
       if (!customProjects[id]) customProjects[id] = {};
 
       customProjects[id] = {
+        ...PROJECTS_DATA[id],
         title: inputTitle.value,
         tag: inputTag.value,
-        year: inputYear.value,
-        client: inputClient.value,
-        credits: inputCredits.value,
-        type: inputType.value,
         description: inputDesc.value,
-        cover: projectCoverBase64
+        cover: projectCoverBase64,
+        images: [...projectGallery],
+        websiteLink: inputLink?.value || ''
       };
 
       PROJECTS_DATA[id] = { ...PROJECTS_DATA[id], ...customProjects[id] };
