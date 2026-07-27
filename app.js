@@ -66,39 +66,26 @@ let DEFAULT_NOTES_CONTENT = {
     <div class="note-editor">
       <div class="note-date">January 26, 2026 at 11:48AM</div>
       <h1 class="note-title">Experience</h1>
-      <p class="note-subtitle">Creative Director Wieden+Kennedy, Los Angeles Feb 2022 – Present</p>
-      <ul class="note-bullets">
-        <li>Lead creative direction for Nike, Spotify, and emerging DTC brands</li>
-        <li>Direct teams on multi-platform campaigns (digital, social, OOH)</li>
-        <li>Developed brand identity for music tech startup (acquired 2023)</li>
-        <li>Art directed 15+ commercial shoots and brand films</li>
-      </ul>
-      <p class="note-subtitle" style="margin-top:16px;">Senior Designer AKQA, San Francisco Jun 2019 – Jan 2022</p>
-      <ul class="note-bullets">
-        <li>Designed digital experiences and brand systems for tech/entertainment clients</li>
-        <li>Created visual identity for streaming platform (10M+ users)</li>
-        <li>Led design on campaign generating 50m+ impressions</li>
-        <li>Collaborated with motion and dev teams on interactive experiences</li>
-      </ul>
+      <p class="note-paragraph" style="margin-top:16px;font-size:14px;color:#333;line-height:1.7;">
+        Full Stack Java Developer with hands-on experience building scalable web applications using Spring Boot and React. I specialize in designing RESTful APIs, implementing secure JWT-based authentication, and managing relational databases with JPA and Hibernate.
+      </p>
+      <p class="note-paragraph" style="margin-top:14px;font-size:14px;color:#333;line-height:1.7;">
+        During my internship at Infograss Technologies, I built an Online Course Management System from the ground up — handling everything from database schema design in MySQL to responsive React UIs, following clean MVC architecture and REST principles throughout.
+      </p>
+      <p class="note-paragraph" style="margin-top:14px;font-size:14px;color:#333;line-height:1.7;">
+        I'm also exploring how Generative AI tools can boost developer productivity, and I bring strong leadership experience from organizing technical events and leading my college's Computer Science Club. Always looking to build efficient, maintainable software and keep learning new technologies.
+      </p>
     </div>`,
   about: `
     <div class="note-editor">
       <div class="note-date">January 26, 2026 at 11:48AM</div>
       <h1 class="note-title">About</h1>
-      <p class="note-paragraph" style="margin-top:12px;font-size:14px;color:#333;line-height:1.6;">
-        I'm Vasim, an Art Director & Creative Technologist designing spatial digital experiences,
-        high fashion campaigns, and minimalist visual systems.
+      <p class="note-paragraph" style="margin-top:16px;font-size:14px;color:#333;line-height:1.7;">
+        Hi i'm Vasim, a Full Stack Developer who loves building scalable web applications with Spring Boot and React. I focus on designing clean RESTful APIs, implementing secure authentication, and managing efficient database systems with JPA and Hibernate.
       </p>
-      <p class="note-paragraph" style="margin-top:12px;font-size:14px;color:#333;line-height:1.6;">
-        Passionate about natural lighting, film grain photography, and interactive web aesthetics.
-        Based in Los Angeles, collaborating with clients worldwide.
+      <p class="note-paragraph" style="margin-top:14px;font-size:14px;color:#333;line-height:1.7;">
+        During my internship at Infograss Technologies, I built a full-stack Online Course Management System from the ground up — covering everything from database design in MySQL to responsive React interfaces. I'm also exploring how Generative AI tools can boost developer productivity, and I bring leadership experience from organizing technical events on campus.
       </p>
-      <h3 style="font-size:14px;font-weight:600;margin:20px 0 8px;color:#111;">Core Disciplines</h3>
-      <ul class="note-bullets">
-        <li>Art Direction & Creative Strategy</li>
-        <li>Spatial Web Architecture & Prototyping</li>
-        <li>Editorial Fashion Campaign Production</li>
-      </ul>
     </div>`
 };
 
