@@ -671,13 +671,19 @@ function initDockActions() {
         </div>`
       : `
         <div class="resume-view-container">
-          <div class="resume-icon-box" style="background:#f5f5f7; color:#86868b; box-shadow:none;">
+          <div class="resume-icon-box">
             <svg viewBox="0 0 24 24" style="width: 32px; height: 32px; fill: currentColor;">
-              <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM19 15H5v-2h14v2z"/>
+              <path d="M14 2H6c-1.1 0-1.99.9-1.99 2L4 20c0 1.1.89 2 1.99 2H18c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/>
             </svg>
           </div>
-          <h2 class="resume-title">No Resume Uploaded</h2>
-          <p class="resume-meta">Use the System Settings gear button in the Dock to upload your resume document.</p>
+          <h2 class="resume-title">Vasim Resume.pdf</h2>
+          <p class="resume-meta">Curriculum Vitae Document</p>
+          <a href="assets/Vasim_Resume.pdf" download="Vasim Resume.pdf" class="resume-download-btn">
+            <svg viewBox="0 0 24 24" style="width: 16px; height: 16px; fill: currentColor;">
+              <path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM17 13l-5 5-5-5h3V9h4v4h3z"/>
+            </svg>
+            Download Resume
+          </a>
         </div>`;
 
     const NOTES_CONTENT = {
