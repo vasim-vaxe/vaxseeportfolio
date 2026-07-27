@@ -1,0 +1,1201 @@
+/* ==========================================================================
+   Spatial Portfolio Design System & Styling
+   Inspired by Framer Spatial Canvas UI
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+:root {
+  --bg-color: #a8a8a8;
+  --text-main: #ffffff;
+  --text-muted: rgba(255, 255, 255, 0.85);
+  --text-dark: #111111;
+  --dock-bg: rgba(255, 255, 255, 0.12);
+  --dock-border: rgba(255, 255, 255, 0.22);
+  --glass-glow: rgba(255, 255, 255, 0.3);
+  --card-radius: 3px;
+  --dock-radius: 16px;
+  --shadow-card: none;
+  --shadow-dock: 0 24px 48px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(255, 255, 255, 0.15) inset;
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: var(--font-family);
+  background-color: #8c8c8c;
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ==========================================================================
+   Main Canvas & Hero Background
+   ========================================================================== */
+
+.viewport {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: #121212;
+  /* Dark fallback */
+  background-image: url('assets/background.jpg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Subtle Film Grain Noise Texture */
+.grain-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.15;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+
+
+/* ==========================================================================
+   Floating & Draggable Spatial Project Nodes
+   ========================================================================== */
+
+.spatial-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.project-node {
+  position: absolute;
+  pointer-events: auto;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  z-index: 15;
+  --drag-dx: 0px;
+  --drag-dy: 0px;
+  transform: translate3d(var(--drag-dx), var(--drag-dy), 0);
+}
+
+.project-node.dragging {
+  cursor: grabbing !important;
+  z-index: 300 !important;
+}
+
+.project-node.dragging .card-wrapper {
+  box-shadow: 0 0 0 4px rgba(120, 120, 120, 0.45);
+  border-color: rgba(255, 255, 255, 0.8);
+}
+
+/* Static Node Inner Container (no floating) */
+.node-float-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  pointer-events: auto;
+}
+
+/* Initial Layout Coordinates */
+.node-champ-silencieux {
+  top: 24%;
+  left: 23%;
+}
+
+.node-les-silences-miroirs {
+  top: 17%;
+  left: 62%;
+}
+
+.node-la-ou-dort-leau {
+  top: 43%;
+  left: 40.5%;
+}
+
+.node-lisiere {
+  top: 55%;
+  left: 20%;
+}
+
+.node-revolte-douce {
+  top: 38%;
+  left: 71%;
+}
+
+.node-elan-brut {
+  top: 58%;
+  left: 65%;
+}
+
+/* Card Visual Container */
+.card-wrapper {
+  position: relative;
+  max-width: 80px;
+  max-height: 75px;
+  min-width: 45px;
+  min-height: 40px;
+  width: auto;
+  height: auto;
+  border-radius: var(--card-radius);
+  overflow: hidden;
+  box-shadow: none;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.card-wrapper img {
+  max-width: 80px;
+  max-height: 75px;
+  width: auto;
+  height: auto;
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+/* Card Hover & Selection State (macOS style selection) */
+.project-node:hover {
+  z-index: 50;
+}
+
+.project-node.selected .card-wrapper,
+.project-node:hover .card-wrapper {
+  border-color: rgba(255, 255, 255, 0.7);
+}
+
+/* Node Title Below Card */
+.node-title {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.6);
+  white-space: nowrap;
+  pointer-events: none;
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: transparent;
+}
+
+.project-node.selected .node-title,
+.project-node:hover .node-title {
+  background: #007aff !important;
+  /* macOS selection blue */
+  color: #ffffff !important;
+  font-weight: 500;
+  text-shadow: none;
+}
+
+/* ==========================================================================
+   macOS-Style Glassmorphism Dock (Bottom Navigation)
+   ========================================================================== */
+
+.dock-container {
+  position: absolute;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--dock-bg);
+  backdrop-filter: blur(28px) saturate(190%);
+  -webkit-backdrop-filter: blur(28px) saturate(190%);
+  border-radius: var(--dock-radius);
+  box-shadow: var(--shadow-dock);
+  border: 1px solid var(--dock-border);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dock:hover {
+  transform: scale(1.02);
+}
+
+.dock-item {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.dock-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  pointer-events: none;
+}
+
+.dock-item svg {
+  width: 22px;
+  height: 22px;
+  fill: currentColor;
+  pointer-events: none;
+  transition: transform 0.25s ease;
+}
+
+/* Dock Icon Custom Colors & Styles */
+.dock-item-avatar {
+  padding: 0;
+  border-radius: 12px;
+  background: transparent !important;
+}
+
+.dock-divider {
+  width: 1px;
+  height: 28px;
+  background: rgba(255, 255, 255, 0.28);
+  margin: 0 4px;
+  align-self: center;
+}
+
+.dock-item-notes {
+  padding: 0;
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.dock-item-notes img {
+  transform: scale(1.05);
+}
+
+.dock-item-instagram {
+  padding: 0;
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.dock-item-instagram img {
+  transform: scale(1.25);
+  /* Scale up to crop out white border inside PNG */
+}
+
+.dock-item-github {
+  padding: 0;
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.dock-item-github img {
+  transform: scale(1.15);
+  /* Scale up to crop black outer margin */
+}
+
+.dock-item-linkedin {
+  padding: 0;
+  background: transparent !important;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.dock-item-linkedin img {
+  transform: scale(1.35);
+  /* Scale up to completely crop white outer margin */
+}
+
+.dock-item-settings {
+  background: linear-gradient(135deg, #a2a2a7, #636366) !important;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+/* Dock Hover Magnification Effect */
+.dock-item:hover {
+  transform: translateY(-8px) scale(1.18);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.4);
+}
+
+.dock-item:hover svg {
+  transform: scale(1.1);
+}
+
+/* macOS Dynamic Tooltip styling */
+.mac-tooltip {
+  position: fixed;
+  padding: 5px 14px;
+  background: #ffffff;
+  color: #000000;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif;
+  font-size: 11.5px;
+  font-weight: 600;
+  border-radius: 20px;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.18s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.18s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.mac-tooltip.active {
+  opacity: 1;
+}
+
+/* Tooltip Arrow Pointer */
+.mac-tooltip-arrow {
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 8px;
+  height: 8px;
+  background: #ffffff;
+  border-right: 1px solid rgba(0, 0, 0, 0.12);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================================================
+   Framer Style Watermark Badge
+   ========================================================================== */
+
+.framer-badge {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background: rgba(255, 255, 255, 0.95);
+  color: #000000;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.framer-badge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.framer-badge svg {
+  width: 14px;
+  height: 14px;
+  fill: #000000;
+}
+
+/* ==========================================================================
+   Multi-Window Modal System
+   ========================================================================== */
+
+.mac-window {
+  position: fixed;
+  width: 90%;
+  max-width: 820px;
+  max-height: 85vh;
+  background: #ffffff;
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+  overflow-y: auto;
+  color: #111111;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.15) transparent;
+  z-index: 1000;
+  /* Center on screen by default */
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.92);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.mac-window.open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Once user has dragged, the window uses translate vars instead */
+.mac-window.dragged {
+  top: 0;
+  left: 0;
+  transform: translate(var(--win-x, 0px), var(--win-y, 0px));
+}
+
+.mac-window.dragged.open {
+  transform: translate(var(--win-x, 0px), var(--win-y, 0px));
+}
+
+.modal-close-btn {
+  display: none;
+}
+
+/* macOS Window Titlebar styling */
+.mac-titlebar {
+  display: flex;
+  align-items: center;
+  height: 38px;
+  background: #ffffff;
+  border-bottom: 1px solid #eaeaea;
+  padding: 0 16px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.mac-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.mac-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.mac-dot.red {
+  background: #ff5f56;
+}
+
+.mac-dot.yellow {
+  background: #ffbd2e;
+}
+
+.mac-dot.green {
+  background: #27c93f;
+}
+
+.mac-title {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 13px;
+  font-weight: 500;
+  color: #8e8e93;
+}
+
+/* macOS Content Body */
+.mac-body-content {
+  padding: 32px 40px 40px;
+  background: #ffffff;
+}
+
+.mac-heading {
+  font-size: 32px;
+  font-weight: 600;
+  color: #111111;
+  margin-bottom: 14px;
+  letter-spacing: -0.02em;
+}
+
+.mac-description {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #777777;
+  margin-bottom: 24px;
+}
+
+/* Meta Columns Grid */
+.mac-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px 40px;
+  margin-bottom: 28px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.meta-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #111111;
+  margin-bottom: 4px;
+}
+
+.meta-value {
+  font-size: 14px;
+  color: #777777;
+}
+
+.mac-banner-container {
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  margin-top: 10px;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mac-banner-container img {
+  max-width: 100%;
+  height: auto;
+  max-height: 70vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 8px;
+}
+
+/* ── Modal Inline Edit Controls ─────────────────────────────────────── */
+.modal-edit-btn {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(0,0,0,0.15);
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(6px);
+  font-size: 12px;
+  font-weight: 500;
+  color: #333;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.modal-edit-btn:hover { background: rgba(255,255,255,0.95); transform: scale(1.03); }
+
+.modal-edit-field { margin-bottom: 12px; }
+.modal-edit-row { display: flex; gap: 12px; }
+.modal-edit-row .modal-edit-field { flex: 1; }
+
+.modal-edit-label {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8e8e93;
+  margin-bottom: 5px;
+}
+
+.modal-edit-input,
+.modal-edit-textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d1d6;
+  border-radius: 8px;
+  font-size: 13px;
+  font-family: inherit;
+  color: #1c1c1e;
+  background: #f9f9fb;
+  box-sizing: border-box;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.modal-edit-input:focus,
+.modal-edit-textarea:focus { border-color: #007aff; background: #fff; }
+
+.modal-edit-textarea {
+  min-height: 80px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.modal-save-btn {
+  padding: 8px 18px;
+  border-radius: 8px;
+  border: none;
+  background: #007aff;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.modal-save-btn:hover { background: #0062cc; transform: scale(1.02); }
+
+.modal-cancel-btn {
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1px solid #d1d1d6;
+  background: #f2f2f7;
+  color: #555;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.modal-cancel-btn:hover { background: #e5e5ea; }
+
+.modal-delete-btn,
+.settings-btn-danger {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: none;
+  background: #ff3b30;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+}
+.modal-delete-btn:hover,
+.settings-btn-danger:hover {
+  background: #d70015;
+  transform: scale(1.02);
+}
+
+
+/* Bio & Resume Modal Specifics */
+.bio-avatar-header {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.bio-avatar-img {
+  width: 80px;
+  height: 80px;
+  border-radius: 20px;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.bio-name {
+  font-size: 24px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.bio-role {
+  font-size: 14px;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* ==========================================================================
+   Apple Notes App Layout Style
+   ========================================================================== */
+
+.notes-window-layout {
+  display: flex;
+  height: 480px;
+  background: #ffffff;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.notes-sidebar {
+  width: 220px;
+  background: #fbfbfb;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-right: 1.5px solid #efefef;
+  flex-shrink: 0;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.notes-sidebar-item {
+  padding: 12px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.15s ease;
+  user-select: none;
+}
+
+.notes-sidebar-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.notes-sidebar-item.active {
+  background: #fce9b2 !important;
+  /* Soft yellow theme active color */
+}
+
+.sidebar-item-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #111111;
+}
+
+.sidebar-item-meta {
+  display: flex;
+  gap: 8px;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.sidebar-item-date {
+  color: #111111;
+  font-weight: 500;
+}
+
+.sidebar-item-preview {
+  color: #8a8a8f;
+}
+
+/* Editor / Body content area */
+.notes-body {
+  flex: 1;
+  padding: 24px 36px 36px;
+  overflow-y: auto;
+  background: #ffffff;
+  height: 100%;
+}
+
+.note-editor {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.note-date {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: #8e8e93;
+  margin-bottom: 18px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.note-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #111111;
+  margin-bottom: 16px;
+}
+
+.note-subtitle {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #111111;
+  margin-top: 14px;
+  margin-bottom: 6px;
+}
+
+.note-bullets {
+  list-style-type: disc;
+  margin-left: 18px;
+  margin-bottom: 16px;
+}
+
+.note-bullets li {
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #333333;
+  margin-bottom: 6px;
+}
+
+/* ==========================================================================
+   Responsive Adaptations
+   ========================================================================== */
+
+@media (max-width: 900px) {
+  .hero-image {
+    height: 90vh;
+    object-position: center bottom;
+  }
+
+  .node-champ-silencieux {
+    top: 18%;
+    left: 10%;
+  }
+
+  .node-les-silences-miroirs {
+    top: 14%;
+    left: 65%;
+  }
+
+  .node-la-ou-dort-leau {
+    top: 48%;
+    left: 35%;
+  }
+
+  .node-lisiere {
+    top: 62%;
+    left: 8%;
+  }
+
+  .node-revolte-douce {
+    top: 35%;
+    left: 75%;
+  }
+
+  .node-elan-brut {
+    top: 65%;
+    left: 68%;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    overflow-y: auto;
+  }
+
+  .viewport {
+    height: auto;
+    min-height: 100vh;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .hero-container {
+    position: relative;
+    height: 60vh;
+  }
+
+  .spatial-canvas {
+    position: relative;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    padding: 20px 20px 100px;
+    pointer-events: auto;
+  }
+
+  .project-node {
+    position: relative;
+    top: auto !important;
+    left: auto !important;
+  }
+
+  .dock-container {
+    bottom: 16px;
+    width: 90%;
+    max-width: 360px;
+  }
+
+  .dock {
+    justify-content: space-around;
+    width: 100%;
+  }
+
+  .framer-badge {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   System Settings App (Live Card Editor & Resume Uploader)
+   ========================================================================== */
+
+.settings-window-layout {
+  display: flex;
+  height: 520px;
+  background: #f5f5f7;
+  overflow: hidden;
+  color: #1d1d1f;
+}
+
+.settings-sidebar {
+  width: 200px;
+  background: rgba(232, 232, 237, 0.95);
+  padding: 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-right: 1px solid rgba(0, 0, 0, 0.08);
+  flex-shrink: 0;
+  height: 100%;
+}
+
+.settings-sidebar-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1d1d1f;
+  cursor: pointer;
+  background: transparent;
+  transition: background 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+
+.settings-sidebar-item:hover {
+  background: rgba(0, 0, 0, 0.04);
+}
+
+.settings-sidebar-item.active {
+  background: #007aff;
+  color: #ffffff;
+}
+
+.settings-body {
+  flex-grow: 1;
+  padding: 24px;
+  overflow-y: auto;
+  height: 100%;
+  background: #ffffff;
+}
+
+.settings-pane {
+  display: none;
+}
+
+.settings-pane.active {
+  display: block;
+}
+
+.settings-header {
+  font-size: 19px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #1d1d1f;
+  border-bottom: 1px solid #e5e5ea;
+  padding-bottom: 10px;
+}
+
+.settings-form-group {
+  margin-bottom: 16px;
+}
+
+.settings-form-group label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #86868b;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.settings-input,
+.settings-select,
+.settings-textarea {
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #d2d2d7;
+  font-size: 13px;
+  font-family: inherit;
+  background: #ffffff;
+  color: #1d1d1f;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.settings-input:focus,
+.settings-select:focus,
+.settings-textarea:focus {
+  border-color: #007aff;
+  box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.15);
+}
+
+.settings-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+.settings-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.settings-file-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.settings-file-btn {
+  display: inline-block;
+  padding: 8px 16px;
+  background: #f5f5f7;
+  border: 1px solid #d2d2d7;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  user-select: none;
+}
+
+.settings-file-btn:hover {
+  background: #e8e8ed;
+}
+
+.settings-file-input {
+  display: none;
+}
+
+.settings-file-name {
+  font-size: 12px;
+  color: #86868b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 250px;
+}
+
+.settings-action-row {
+  margin-top: 24px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #e5e5ea;
+  padding-top: 16px;
+}
+
+.settings-btn-primary {
+  padding: 8px 20px;
+  background: #007aff;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.settings-btn-primary:hover {
+  background: #0066cc;
+}
+
+.settings-add-btn {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 14px;
+  background: #34c759;
+  color: #fff;
+  border: none;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+.settings-add-btn:hover {
+  background: #28a745;
+  transform: scale(1.03);
+}
+
+/* Toast Message */
+.settings-toast {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  padding: 10px 24px;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(10px);
+  color: #ffffff;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+  opacity: 0;
+  transition: transform 0.3s cubic-bezier(0.165, 0.84, 0.44, 1), opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.settings-toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Resume PDF display inside Notes app */
+.resume-view-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 40px;
+  text-align: center;
+  background: #ffffff;
+}
+
+.resume-icon-box {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  background: #ffebeb;
+  color: #ff3b30;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 12px rgba(255, 59, 48, 0.15);
+}
+
+.resume-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: #1d1d1f;
+}
+
+.resume-meta {
+  font-size: 13px;
+  color: #86868b;
+  margin-bottom: 24px;
+}
+
+.resume-download-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 24px;
+  background: #007aff;
+  color: #ffffff;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.2);
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.resume-download-btn:hover {
+  background: #0066cc;
+  transform: translateY(-1px);
+}
