@@ -81,10 +81,13 @@ let DEFAULT_NOTES_CONTENT = {
       <div class="note-date">January 26, 2026 at 11:48AM</div>
       <h1 class="note-title">About</h1>
       <p class="note-paragraph" style="margin-top:16px;font-size:14px;color:#333;line-height:1.7;">
-        Hi i'm Vasim, a Full Stack Developer who loves building scalable web applications with Spring Boot and React. I focus on designing clean RESTful APIs, implementing secure authentication, and managing efficient database systems with JPA and Hibernate.
+        Hi, I'm Vasim 👋 I'm a Full Stack Java Developer who loves turning ideas into working applications — from backend logic to frontend polish. I work mainly with Spring Boot and React, building REST APIs, handling secure authentication, and designing clean, efficient database structures with MySQL.
       </p>
       <p class="note-paragraph" style="margin-top:14px;font-size:14px;color:#333;line-height:1.7;">
-        During my internship at Infograss Technologies, I built a full-stack Online Course Management System from the ground up — covering everything from database design in MySQL to responsive React interfaces. I'm also exploring how Generative AI tools can boost developer productivity, and I bring leadership experience from organizing technical events on campus.
+        I'm also curious about Generative AI and how it's changing the way developers work, and I enjoy exploring AI tools that make coding faster and smarter.
+      </p>
+      <p class="note-paragraph" style="margin-top:14px;font-size:14px;color:#333;line-height:1.7;">
+        Outside of code, I've led my college's Computer Science Club as President and coordinated a national-level tech symposium for 500+ participants — so I like building things, whether that's software or communities.
       </p>
     </div>`
 };
@@ -93,8 +96,8 @@ let DEFAULT_ABOUT_ME = {
   name: "Vasim Khan",
   position: "Software Developer",
   email: "vasimkhanshaffi@gmail.com",
-  bio1: "Hi i'm Vasim, a Full Stack Developer who loves building scalable web applications with Spring Boot and React. I focus on designing clean RESTful APIs, implementing secure authentication, and managing efficient database systems with JPA and Hibernate.",
-  bio2: "During my internship at Infograss Technologies, I built a full-stack Online Course Management System from the ground up — covering everything from database design in MySQL to responsive React interfaces. I'm also exploring how Generative AI tools can boost developer productivity, and I bring leadership experience from organizing technical events on campus."
+  bio1: "Hi, I'm Vasim 👋 I'm a Full Stack Java Developer who loves turning ideas into working applications — from backend logic to frontend polish. I work mainly with Spring Boot and React, building REST APIs, handling secure authentication, and designing clean, efficient database structures with MySQL.",
+  bio2: "Outside of code, I've led my college's Computer Science Club as President and coordinated a national-level tech symposium for 500+ participants — so I like building things, whether that's software or communities."
 };
 
 // DEV MODE FLAG: Set to false to hide System Settings dock icon & card Edit buttons in production
