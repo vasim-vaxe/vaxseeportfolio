@@ -50,9 +50,9 @@ let PROJECTS_DATA = {
     credits: 'Zephyr Studio'
   },
   'elan-brut': {
-    title: 'Élan Brut',
+    title: 'Creative',
     tag: 'Architectural Fashion / Lookbook',
-    cover: 'assets/thumb_elan_brut.png',
+    cover: 'assets/thumb_creative.jpg',
     description: 'Sculptural white silhouettes framed against modern metallic city towers. Élan Brut contrasts crisp structural tailoring with flowing urban curves.',
     client: 'Brutalist Arch Society',
     year: '2024',
