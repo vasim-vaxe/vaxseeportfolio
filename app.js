@@ -138,8 +138,9 @@ function initPersistence() {
       const canvas = document.querySelector('.spatial-canvas');
       for (let key in customProjects) {
         if (PROJECTS_DATA[key]) {
-          // Existing project — merge edits
-          PROJECTS_DATA[key] = { ...PROJECTS_DATA[key], ...customProjects[key] };
+          // Existing built-in project — only restore UI/position data, never overwrite content
+          const { title, tag, description, websiteLink, images, cover, ...uiOnly } = customProjects[key];
+          PROJECTS_DATA[key] = { ...PROJECTS_DATA[key], ...uiOnly };
         } else {
           // New project created by user — restore it fully
           PROJECTS_DATA[key] = { ...customProjects[key] };
