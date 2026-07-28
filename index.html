@@ -1,63 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Spatial Portfolio | Art Direction & Photography</title>
-  <meta name="description" content="Spatial canvas portfolio website featuring high fashion editorials, cinematic landscapes, interactive floating & draggable spatial nodes.">
-  
+  <title>Vasim Portfolio | Full Stack Java Developer</title>
+  <meta name="description"
+    content="Vasim Portfolio - Full Stack Java Developer portfolio showcasing projects, experience, interactive spatial nodes, and technical skills.">
+
   <!-- CSS Stylesheet -->
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
   <!-- Main Viewport Canvas -->
   <div class="viewport">
-    
+
     <!-- Film Grain Overlay -->
-    <div class="grain-overlay"></div>
+    <div class=""></div>
 
 
     <!-- Spatial Floating & Draggable Canvas Layer -->
     <div class="spatial-canvas" id="spatial-canvas">
-      
+
       <!-- Node 1: Champ Silencieux -->
       <div class="project-node node-champ-silencieux" data-project="champ-silencieux">
         <div class="node-float-container float-stagger-1">
           <div class="card-wrapper">
-            <img src="assets/thumb_projects.jpg" alt="Projects" draggable="false">
+            <img src="assets/Cat Learning Coding.jpg" alt="Projects" draggable="false">
           </div>
           <span class="node-title">Projects</span>
         </div>
       </div>
 
-      <!-- Node 2: Les Silences Miroirs -->
+      <!-- Node 2: Hobbies -->
       <div class="project-node node-les-silences-miroirs" data-project="les-silences-miroirs">
         <div class="node-float-container float-stagger-2">
           <div class="card-wrapper">
-            <img src="assets/thumb_les_silences_miroirs.png" alt="Les Silences Miroirs" draggable="false">
+            <img src="assets/Untitled July 28 2026.png" alt="Hobbies" draggable="false">
           </div>
-          <span class="node-title">Les Silences Miroirs</span>
+          <span class="node-title">Hobbies</span>
         </div>
       </div>
 
-      <!-- Node 3: Là où dort l'eau -->
+      <!-- Node 3: Resume -->
       <div class="project-node node-la-ou-dort-leau" data-project="la-ou-dort-leau">
         <div class="node-float-container float-stagger-3">
           <div class="card-wrapper">
-            <img src="assets/thumb_la_ou_dort_leau.png" alt="Là où dort l'eau" draggable="false">
+            <img src="assets/WhatsApp Image 2026-07-28 at 12.11.40.jpeg" alt="Resume" draggable="false">
           </div>
-          <span class="node-title">Là où dort l'eau</span>
+          <span class="node-title">Resume</span>
         </div>
       </div>
 
-      <!-- Node 4: Lisière -->
+      <!-- Node 4: Internship -->
       <div class="project-node node-lisiere" data-project="lisiere">
         <div class="node-float-container float-stagger-4">
           <div class="card-wrapper">
-            <img src="assets/thumb_lisiere.png" alt="Lisière" draggable="false">
+            <img src="assets/thumb_projects.jpg" alt="Internship" draggable="false">
           </div>
-          <span class="node-title">Lisière</span>
+          <span class="node-title">Internship</span>
         </div>
       </div>
 
@@ -86,7 +89,7 @@
     <!-- macOS-Style Glassmorphism Dock (Bottom Navigation) -->
     <div class="dock-container">
       <nav class="dock">
-        
+
         <!-- Dock 1: Profile Avatar / About -->
         <a href="#" class="dock-item dock-item-avatar" id="dock-avatar" data-tooltip="About Me">
           <img src="assets/dock_avatar.png" alt="Vasim Avatar" draggable="false">
@@ -101,22 +104,26 @@
         <div class="dock-divider"></div>
 
         <!-- Dock 3: Instagram -->
-        <a href="https://www.instagram.com/vaxsee_/#" target="_blank" rel="noopener" class="dock-item dock-item-instagram" data-tooltip="Instagram">
+        <a href="https://www.instagram.com/vaxsee_/#" target="_blank" rel="noopener"
+          class="dock-item dock-item-instagram" data-tooltip="Instagram">
           <img src="assets/dock_instagram.png" alt="Instagram" draggable="false">
         </a>
 
-        <a href="https://github.com/vasim-vaxe" target="_blank" rel="noopener" class="dock-item dock-item-github" data-tooltip="GitHub">
+        <a href="https://github.com/vasim-vaxe" target="_blank" rel="noopener" class="dock-item dock-item-github"
+          data-tooltip="GitHub">
           <img src="assets/dock_github.jpg" alt="GitHub" draggable="false">
         </a>
 
-        <a href="https://www.linkedin.com/in/vasim001" target="_blank" rel="noopener" class="dock-item dock-item-linkedin" data-tooltip="LinkedIn">
+        <a href="https://www.linkedin.com/in/vasim001" target="_blank" rel="noopener"
+          class="dock-item dock-item-linkedin" data-tooltip="LinkedIn">
           <img src="assets/dock_linkedin.png" alt="LinkedIn" draggable="false">
         </a>
 
         <!-- Dock 6: System Settings -->
         <a href="#" class="dock-item dock-item-settings" id="dock-settings" data-tooltip="System Settings">
           <svg viewBox="0 0 24 24" style="width: 22px; height: 22px; fill: currentColor;">
-            <path d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z"/>
+            <path
+              d="M19.43 12.98c.04-.32.07-.64.07-.98s-.03-.66-.07-.98l2.11-1.65c.19-.15.24-.42.12-.64l-2-3.46c-.12-.22-.39-.3-.61-.22l-2.49 1c-.52-.4-1.08-.73-1.69-.98l-.38-2.65C14.46 2.18 14.25 2 14 2h-4c-.25 0-.46.18-.49.42l-.38 2.65c-.61.25-1.17.59-1.69.98l-2.49-1c-.23-.09-.49 0-.61.22l-2 3.46c-.13.22-.07.49.12.64l2.11 1.65c-.04.32-.07.65-.07.98s.03.66.07.98l-2.11 1.65c-.19.15-.24.42-.12.64l2 3.46c.12.22.39.3.61.22l2.49-1c.52.4 1.08.73 1.69.98l.38 2.65c.03.24.24.42.49.42h4c.25 0 .46-.18.49-.42l.38-2.65c.61-.25 1.17-.59 1.69-.98l2.49 1c.23.09.49 0 .61-.22l2-3.46c.12-.22.07-.49-.12-.64l-2.11-1.65zM12 15.5c-1.93 0-3.5-1.57-3.5-3.5s1.57-3.5 3.5-3.5 3.5 1.57 3.5 3.5-1.57 3.5-3.5 3.5z" />
           </svg>
         </a>
 
@@ -130,4 +137,5 @@
   <!-- JavaScript Engine -->
   <script src="app.js"></script>
 </body>
+
 </html>

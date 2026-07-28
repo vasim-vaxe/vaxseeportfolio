@@ -1,43 +1,42 @@
 let PROJECTS_DATA = {
   'champ-silencieux': {
     title: 'Projects',
-    tag: 'Fashion Editorial / Art Direction',
-    cover: 'assets/thumb_projects.jpg',
-    description: 'Paintings series capturing the timeless essence of the Sonoran Desert through its shifting landscapes. This project explores the subtle relationship between light, iconic geological formations, and the plant life that defines this unique ecosystem. Through a soft and contemplative palette, the series invites reflection on the silent beauty and resilience of these arid lands.',
-    client: 'Sonoran National Park',
-    year: '2025',
-    type: 'Portrait / Artistic',
-    credits: 'cottonbro studio'
+    tag: 'Full Stack Projects',
+    cover: 'assets/Cat Learning Coding.jpg',
+    description: `1. Online Course Management System
+Full-stack platform for course enrollment and content management, built with React and Spring Boot. Features JWT-based authentication, role-based access control, and a normalized MySQL schema for handling complex course-enrollment relationships.
+Tech Stack: React, Spring Boot, JPA/Hibernate, MySQL, REST API.
+
+2. DocConnect
+A full-stack appointment booking platform connecting patients with doctors, built with React and Spring Boot. Features secure JWT authentication, role-based access, and real-time appointment scheduling backed by a MySQL database.
+Tech Stack: React, Spring Boot, JPA/Hibernate, MySQL, JWT Auth.`,
+    websiteLink: 'https://github.com/vasim-vaxe'
   },
   'les-silences-miroirs': {
-    title: 'Les Silences Miroirs',
-    tag: 'Portrait Photography / Film',
-    cover: 'assets/thumb_les_silences_miroirs.png',
-    description: 'A study on duality, shared silence, and emotional reflection. Shot on medium format film, this editorial pairs raw studio lighting with oversized wool outerwear to portray intimate human connection.',
-    client: 'Paris Design Collective',
-    year: '2025',
-    type: 'Portrait Photography / Film',
-    credits: 'Studio Lumine'
+    title: 'Hobbies',
+    tag: 'Personal Interests & Activities',
+    cover: 'assets/Untitled July 28 2026.png',
+    description: "Beyond development, I'm someone who loves to travel and explore. I enjoy trekking through new trails and discovering places off the beaten path there's nothing quite like the fresh perspective it brings. Whether it's a weekend trek or planning my next big trip, exploring new terrains and cultures keeps me curious and energized. I find that this same sense of curiosity and patience translates into how I approach problem-solving in my development work always eager to explore new technologies and find the best path forward. ",
+    images: [
+      'assets/WhatsApp Image 2026-07-28 at 11.46.09 (1).jpeg'
+    ]
   },
   'la-ou-dort-leau': {
-    title: 'Là où dort l’eau',
-    tag: 'Cinematic Landscape / Visual Essay',
-    cover: 'assets/thumb_la_ou_dort_leau.png',
-    description: 'Atmospheric journey through Northern fjord waters. Combining long exposure landscape photography with custom soundscapes, the series depicts the timeless stillness of alpine lakes shrouded in early morning fog.',
-    client: 'Vanguard Outdoors',
-    year: '2024',
-    type: 'Landscape / Visual Essay',
-    credits: 'Nordic Visuals'
+    title: 'Resume',
+    tag: 'Curriculum Vitae',
+    cover: 'assets/WhatsApp Image 2026-07-28 at 12.11.40.jpeg',
+    description: 'Full Stack Java Developer resume covering Spring Boot, React, REST APIs, and database architecture. Click below to view or download the full resume PDF.',
+    websiteLink: 'assets/Vasim_Resume.pdf'
   },
   'lisiere': {
-    title: 'Lisière',
-    tag: 'Nature & Spatial Aesthetics',
-    cover: 'assets/thumb_lisiere.png',
-    description: 'At the threshold between dense pine forest and open water. Lisière captures subtle light leaks, water reflections, and natural color gradients during peak golden hour.',
-    client: 'Wilderness Preservation',
-    year: '2025',
-    type: 'Nature Exhibition',
-    credits: 'Eckhart & Co'
+    title: 'Internship',
+    tag: 'Full Stack Internship',
+    cover: 'assets/thumb_projects.jpg',
+    description: 'Wrapping up an incredible 4-month journey at Infograss Technologies! Grateful to have worked alongside such a talented and supportive team while I built a full-stack e-commerce platform supporting 3 user roles (Admin, Vendor, Customer). Developed secure REST APIs using Spring Boot + JWT, enabling role-based access control. Optimised MySQL queries and indexing, improving query performance under concurrent load. Implemented connection pooling, reducing database connection overhead. Deployed application on AWS (EC2, S3, RDS) ensuring scalable and reliable infrastructure.',
+    websiteLink: 'https://www.infograss.com',
+    images: [
+      'assets/IMG_1082.JPG'
+    ]
   },
   'revolte-douce': {
     title: 'Volunteer',
@@ -100,7 +99,7 @@ let DEFAULT_ABOUT_ME = {
 };
 
 // DEV MODE FLAG: Set to false to hide System Settings dock icon & card Edit buttons in production
-const IS_DEV_MODE = true;
+const IS_DEV_MODE = false;
 
 let customProjects = {};
 let customNotes = {};
@@ -390,12 +389,12 @@ window.addEventListener('keydown', (e) => {
 
 function openProjectModal(data) {
   const projectId = Object.keys(PROJECTS_DATA).find(k => PROJECTS_DATA[k] === data) ||
-                    Object.keys(PROJECTS_DATA).find(k => PROJECTS_DATA[k].title === data.title);
+    Object.keys(PROJECTS_DATA).find(k => PROJECTS_DATA[k].title === data.title);
 
   const existingWin = document.querySelector(`.mac-window[data-title="${data.title}"]`);
   if (existingWin) { windowZCounter += 1; existingWin.style.zIndex = windowZCounter; return; }
 
-  const defaultIds = new Set(['champ-silencieux','les-silences-miroirs','la-ou-dort-leau','lisiere','revolte-douce','elan-brut']);
+  const defaultIds = new Set(['champ-silencieux', 'les-silences-miroirs', 'la-ou-dort-leau', 'lisiere', 'revolte-douce', 'elan-brut']);
   const canDelete = projectId && !defaultIds.has(projectId);
 
   const html = `
@@ -419,7 +418,9 @@ function openProjectModal(data) {
         <div class="mac-banner-container"></div>
         <div style="padding: 24px 32px 32px;">
           <h1 class="mac-heading" id="view-title" style="margin-top:0;">${data.title}</h1>
-          <p class="mac-description" id="view-desc" style="margin-bottom:0;">${data.description}</p>
+          <div class="mac-description" id="view-desc" style="margin-bottom:0; white-space: pre-line; display: flex; flex-direction: column; gap: 16px;">
+            ${(data.description || '').split('\n\n').map(p => `<p style="margin: 0; line-height: 1.6; font-size: 14px; color: #555;">${p}</p>`).join('')}
+          </div>
           <div id="view-website-link-container" style="margin-top:20px;"></div>
         </div>
       </div>
@@ -483,15 +484,15 @@ function openProjectModal(data) {
   const win = createWindow(html);
   win.setAttribute('data-title', data.title);
 
-  const editToggleBtn   = win.querySelector('#modal-edit-toggle');
-  const viewMode        = win.querySelector('#modal-view-mode');
-  const editMode        = win.querySelector('#modal-edit-mode');
-  const cancelBtn       = win.querySelector('#modal-cancel-edit');
-  const saveBtn         = win.querySelector('#modal-save-edit');
-  const deleteBtn       = win.querySelector('#modal-delete-edit');
-  const coverInput      = win.querySelector('#edit-cover-file');
-  const coverPreview    = win.querySelector('#edit-cover-preview');
-  const addImageInput   = win.querySelector('#edit-add-image-file');
+  const editToggleBtn = win.querySelector('#modal-edit-toggle');
+  const viewMode = win.querySelector('#modal-view-mode');
+  const editMode = win.querySelector('#modal-edit-mode');
+  const cancelBtn = win.querySelector('#modal-cancel-edit');
+  const saveBtn = win.querySelector('#modal-save-edit');
+  const deleteBtn = win.querySelector('#modal-delete-edit');
+  const coverInput = win.querySelector('#edit-cover-file');
+  const coverPreview = win.querySelector('#edit-cover-preview');
+  const addImageInput = win.querySelector('#edit-add-image-file');
   const galleryEditList = win.querySelector('#modal-edit-gallery-list');
   const websiteLinkInput = win.querySelector('#edit-website-link');
 
@@ -532,11 +533,16 @@ function openProjectModal(data) {
 
     if (linkContainer) {
       if (tempWebsiteLink && tempWebsiteLink.trim()) {
-        const fullUrl = tempWebsiteLink.startsWith('http') ? tempWebsiteLink : 'https://' + tempWebsiteLink;
+        const isLocal = tempWebsiteLink.startsWith('/') || tempWebsiteLink.startsWith('assets/') || tempWebsiteLink.startsWith('./');
+        const fullUrl = isLocal || tempWebsiteLink.startsWith('http://') || tempWebsiteLink.startsWith('https://')
+          ? tempWebsiteLink
+          : 'https://' + tempWebsiteLink;
+        const isPdf = tempWebsiteLink.toLowerCase().endsWith('.pdf');
+        const btnText = isPdf ? 'Download / View Resume PDF ↗' : 'Visit Official Website ↗';
         linkContainer.innerHTML = `
-          <a href="${fullUrl}" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; padding:10px 18px; background:#111; color:#fff; font-size:13px; font-weight:600; text-decoration:none; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:transform 0.15s;">
+          <a href="${fullUrl}" ${isPdf ? 'download' : 'target="_blank" rel="noopener"'} style="display:inline-flex; align-items:center; gap:8px; padding:10px 18px; background:#111; color:#fff; font-size:13px; font-weight:600; text-decoration:none; border-radius:8px; box-shadow:0 4px 12px rgba(0,0,0,0.1); transition:transform 0.15s;">
             <svg viewBox="0 0 24 24" style="width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-            Visit Official Website ↗
+            ${btnText}
           </a>
         `;
       } else {
@@ -611,11 +617,11 @@ function openProjectModal(data) {
   });
 
   saveBtn?.addEventListener('click', () => {
-    const newTitle   = win.querySelector('#edit-title').value;
-    const newDesc    = win.querySelector('#edit-desc').value;
-    const newClient  = win.querySelector('#edit-client').value;
-    const newYear    = win.querySelector('#edit-year').value;
-    const newType    = win.querySelector('#edit-type').value;
+    const newTitle = win.querySelector('#edit-title').value;
+    const newDesc = win.querySelector('#edit-desc').value;
+    const newClient = win.querySelector('#edit-client').value;
+    const newYear = win.querySelector('#edit-year').value;
+    const newType = win.querySelector('#edit-type').value;
     const newCredits = win.querySelector('#edit-credits').value;
     tempWebsiteLink = websiteLinkInput?.value || '';
 
@@ -641,8 +647,12 @@ function openProjectModal(data) {
       }
     }
 
-    win.querySelector('#view-title').textContent = newTitle;
-    win.querySelector('#view-desc').textContent = newDesc;
+    const viewTitle = win.querySelector('#view-title');
+    const viewDesc = win.querySelector('#view-desc');
+    if (viewTitle) viewTitle.textContent = newTitle;
+    if (viewDesc) {
+      viewDesc.innerHTML = newDesc.split('\n\n').map(p => `<p style="margin: 0; line-height: 1.6; font-size: 14px; color: #555;">${p}</p>`).join('');
+    }
     win.querySelector('#view-client').textContent = newClient;
     win.querySelector('#view-year').textContent = newYear;
     win.querySelector('#view-type').textContent = newType;
@@ -1090,8 +1100,8 @@ function initSystemSettings() {
               <select id="project-selector" class="settings-select">
                 <option value="champ-silencieux">Champ Silencieux</option>
                 <option value="les-silences-miroirs">Les Silences Miroirs</option>
-                <option value="la-ou-dort-leau">Là où dort l’eau</option>
-                <option value="lisiere">Lisière</option>
+                <option value="la-ou-dort-leau">Resume</option>
+                <option value="lisiere">Internship</option>
                 <option value="revolte-douce">Révolte douce</option>
                 <option value="elan-brut">Élan Brut</option>
               </select>
@@ -1333,13 +1343,19 @@ function initSystemSettings() {
         projectCoverBase64 = data.cover;
         projectGallery = Array.isArray(data.images) ? [...data.images] : [];
         renderSettingsGallery();
+
+        // Keep dropdown option text in sync with project title
+        const currentOpt = [...projectSelector.options].find(o => o.value === id);
+        if (currentOpt && data.title) {
+          currentOpt.textContent = data.title;
+        }
       }
     }
 
     projectSelector.addEventListener('change', loadSelectedProject);
 
     // Populate dropdown with any user-created custom projects not in the default 6
-    const defaultIds = new Set(['champ-silencieux','les-silences-miroirs','la-ou-dort-leau','lisiere','revolte-douce','elan-brut']);
+    const defaultIds = new Set(['champ-silencieux', 'les-silences-miroirs', 'la-ou-dort-leau', 'lisiere', 'revolte-douce', 'elan-brut']);
     for (const key in customProjects) {
       if (!defaultIds.has(key)) {
         const alreadyInList = [...projectSelector.options].some(o => o.value === key);
@@ -1464,7 +1480,7 @@ function initSystemSettings() {
 
     // --- Delete Project Card ---
     const deleteProjectBtn = win.querySelector('#delete-project-btn');
-    const defaultProjectIds = new Set(['champ-silencieux','les-silences-miroirs','la-ou-dort-leau','lisiere','revolte-douce','elan-brut']);
+    const defaultProjectIds = new Set(['champ-silencieux', 'les-silences-miroirs', 'la-ou-dort-leau', 'lisiere', 'revolte-douce', 'elan-brut']);
 
     deleteProjectBtn?.addEventListener('click', () => {
       const id = projectSelector.value;
